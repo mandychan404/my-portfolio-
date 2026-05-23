@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR Atelier — 高階極簡風皮件</title>
+  <meta name="description" content="NOIR Atelier 以極簡美學與頂級工藝，打造經得起時間考驗的皮革作品。" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            'cream-dark': '#F0EBE3',
+            wood: '#3D2B1F',
+            'wood-light': '#5C4033',
+            gold: '#C9A962',
+            'gold-dark': '#A8864A',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 4px 24px rgba(61, 43, 31, 0.08)',
+            'card-hover': '0 12px 40px rgba(61, 43, 31, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .hero-bg {
+      background-image:
+        linear-gradient(to right, rgba(61, 43, 31, 0.72) 0%, rgba(61, 43, 31, 0.35) 55%, rgba(61, 43, 31, 0.15) 100%),
+        url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.6s ease;
+    }
+    .cta-btn:hover::before { transform: translateX(120%); }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(201, 169, 98, 0.45);
+    }
+
+    .category-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .category-card:hover {
+      transform: scale(1.03) translateY(-4px);
+      box-shadow: 0 16px 48px rgba(61, 43, 31, 0.16);
+    }
+
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(61, 43, 31, 0.12);
+    }
+
+    .product-img-primary,
+    .product-img-secondary {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .product-img-secondary {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+    .product-card:hover .product-img-primary {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    .product-card:hover .product-img-secondary {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cart-badge.bump { animation: bump 0.4s ease; }
+    @keyframes bump {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+    }
+
+    .mobile-nav {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-nav.open { transform: translateX(0); }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #C9A962;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .value-icon {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .value-item:hover .value-icon {
+      transform: translateY(-4px);
+      color: #C9A962;
+    }
+  </style>
+</head>
+<body class="font-sans text-wood bg-cream antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-wood/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+
+        <a href="#" class="flex items-center gap-2 shrink-0 group" aria-label="NOIR Atelier 首頁">
+          <span class="w-8 h-8 rounded-full bg-wood flex items-center justify-center transition-transform group-hover:scale-105">
+            <span class="text-gold font-serif font-bold text-sm">N</span>
+          </span>
+          <span class="font-serif text-xl lg:text-2xl font-semibold tracking-wide text-wood">NOIR Atelier</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-10" aria-label="主要導覽">
+          <a href="#products" class="nav-link text-sm font-medium text-wood-light hover:text-wood transition-colors">所有商品</a>
+          <a href="#bestsellers" class="nav-link text-sm font-medium text-wood-light hover:text-wood transition-colors">熱銷推薦</a>
+          <a href="#about" class="nav-link text-sm font-medium text-wood-light hover:text-wood transition-colors">關於我們</a>
+          <a href="#contact" class="nav-link text-sm font-medium text-wood-light hover:text-wood transition-colors">聯絡我們</a>
+        </nav>
+
+        <div class="flex items-center gap-3 sm:gap-5">
+          <button type="button" class="p-2 text-wood-light hover:text-gold transition-colors" aria-label="搜尋">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+          </button>
+
+          <button type="button" class="hidden sm:flex items-center gap-1.5 text-sm font-medium text-wood-light hover:text-wood transition-colors" aria-label="會員登入">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+            </svg>
+            <span>登入</span>
+          </button>
+
+          <button type="button" id="cart-btn" class="relative p-2 text-wood-light hover:text-gold transition-colors" aria-label="購物車">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+            </svg>
+            <span id="cart-count" class="cart-badge absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center bg-gold text-white text-[10px] font-bold rounded-full">0</span>
+          </button>
+
+          <button type="button" id="menu-toggle" class="lg:hidden p-2 text-wood hover:text-gold transition-colors" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-nav">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-overlay" class="fixed inset-0 bg-wood/40 backdrop-blur-sm z-40 lg:hidden opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+
+  <nav id="mobile-nav" class="mobile-nav fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-cream z-50 shadow-2xl lg:hidden flex flex-col pt-20 px-6 pb-8" aria-label="行動裝置導覽">
+    <a href="#products" class="mobile-link py-3 text-lg font-medium text-wood border-b border-wood/10 hover:text-gold transition-colors">所有商品</a>
+    <a href="#bestsellers" class="mobile-link py-3 text-lg font-medium text-wood border-b border-wood/10 hover:text-gold transition-colors">熱銷推薦</a>
+    <a href="#about" class="mobile-link py-3 text-lg font-medium text-wood border-b border-wood/10 hover:text-gold transition-colors">關於我們</a>
+    <a href="#contact" class="mobile-link py-3 text-lg font-medium text-wood border-b border-wood/10 hover:text-gold transition-colors">聯絡我們</a>
+    <button type="button" class="mt-6 flex items-center gap-2 text-wood-light hover:text-gold transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+      </svg>
+      會員登入
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero-bg relative min-h-[85vh] flex items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 w-full">
+        <div class="max-w-xl">
+          <p class="text-gold text-sm font-medium tracking-[0.25em] uppercase mb-4">Premium Minimalist Leather</p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-cream leading-tight mb-6">
+            時間會證明<br />好的皮革
+          </h1>
+          <p class="text-cream/80 text-base sm:text-lg leading-relaxed mb-10 max-w-md">
+            以義大利頂級植鞣革，搭配極簡線條與手工縫製，為日常注入恆久質感。
+          </p>
+          <a href="#bestsellers" class="cta-btn inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold px-8 py-4 rounded-sm tracking-wide text-sm uppercase">
+            立即選購
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED CATEGORIES -->
+    <section id="products" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <p class="text-gold text-sm tracking-[0.2em] uppercase mb-2">Collections</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-wood">精選系列</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+          <a href="#" class="category-card group relative overflow-hidden rounded-sm aspect-[3/4] shadow-card">
+            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80" alt="手提包系列" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-wood/70 via-wood/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <h3 class="font-serif text-2xl text-cream font-semibold">手提包</h3>
+              <p class="text-cream/70 text-sm mt-1">12 件商品</p>
+            </div>
+          </a>
+
+          <a href="#" class="category-card group relative overflow-hidden rounded-sm aspect-[3/4] shadow-card">
+            <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc1c9?auto=format&fit=crop&w=600&q=80" alt="皮夾系列" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-wood/70 via-wood/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <h3 class="font-serif text-2xl text-cream font-semibold">皮夾</h3>
+              <p class="text-cream/70 text-sm mt-1">8 件商品</p>
+            </div>
+          </a>
+
+          <a href="#" class="category-card group relative overflow-hidden rounded-sm aspect-[3/4] shadow-card">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="後背包系列" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-wood/70 via-wood/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <h3 class="font-serif text-2xl text-cream font-semibold">後背包</h3>
+              <p class="text-cream/70 text-sm mt-1">6 件商品</p>
+            </div>
+          </a>
+
+          <a href="#" class="category-card group relative overflow-hidden rounded-sm aspect-[3/4] shadow-card">
+            <img src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=600&q=80" alt="配件系列" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-wood/70 via-wood/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <h3 class="font-serif text-2xl text-cream font-semibold">配件</h3>
+              <p class="text-cream/70 text-sm mt-1">15 件商品</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BESTSELLERS -->
+    <section id="bestsellers" class="py-20 lg:py-28 bg-cream-dark/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
+          <div>
+            <p class="text-gold text-sm tracking-[0.2em] uppercase mb-2">Bestsellers</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-wood">熱銷商品</h2>
+          </div>
+          <a href="#" class="text-sm font-medium text-wood-light hover:text-gold transition-colors inline-flex items-center gap-1">
+            查看全部
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8" id="product-grid">
+
+          <article class="product-card bg-cream rounded-sm overflow-hidden shadow-card" data-product="經典托特包">
+            <div class="relative aspect-square overflow-hidden bg-cream-dark">
+              <img src="https://images.unsplash.com/photo-1594633312681-425a7b956cc2?auto=format&fit=crop&w=600&q=80" alt="經典托特包" class="product-img-primary absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80" alt="經典托特包細節" class="product-img-secondary absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 bg-gold text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm">熱銷</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-1 mb-2" aria-label="評分 4.8 顆星">
+                <span class="text-gold text-sm" aria-hidden="true">★★★★★</span>
+                <span class="text-wood-light/60 text-xs ml-1">(128)</span>
+              </div>
+              <h3 class="font-medium text-wood mb-2">經典托特包</h3>
+              <div class="flex items-center gap-2 mb-4">
+                <span class="text-wood font-semibold">NT$ 4,280</span>
+                <span class="text-wood-light/50 text-sm line-through">NT$ 5,200</span>
+              </div>
+              <button type="button" class="add-to-cart w-full py-2.5 border border-wood/20 text-wood text-sm font-medium rounded-sm hover:bg-wood hover:text-cream hover:border-wood transition-all duration-300">
+                加入購物車
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card bg-cream rounded-sm overflow-hidden shadow-card" data-product="極簡長夾">
+            <div class="relative aspect-square overflow-hidden bg-cream-dark">
+              <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc1c9?auto=format&fit=crop&w=600&q=80" alt="極簡長夾" class="product-img-primary absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23ddf?auto=format&fit=crop&w=600&q=80" alt="極簡長夾細節" class="product-img-secondary absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-1 mb-2" aria-label="評分 4.9 顆星">
+                <span class="text-gold text-sm" aria-hidden="true">★★★★★</span>
+                <span class="text-wood-light/60 text-xs ml-1">(96)</span>
+              </div>
+              <h3 class="font-medium text-wood mb-2">極簡長夾</h3>
+              <div class="flex items-center gap-2 mb-4">
+                <span class="text-wood font-semibold">NT$ 1,680</span>
+              </div>
+              <button type="button" class="add-to-cart w-full py-2.5 border border-wood/20 text-wood text-sm font-medium rounded-sm hover:bg-wood hover:text-cream hover:border-wood transition-all duration-300">
+                加入購物車
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card bg-cream rounded-sm overflow-hidden shadow-card" data-product="都市後背包">
+            <div class="relative aspect-square overflow-hidden bg-cream-dark">
+              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="都市後背包" class="product-img-primary absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1491637639811-60e2756cc1c7?auto=format&fit=crop&w=600&q=80" alt="都市後背包細節" class="product-img-secondary absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 bg-wood text-cream text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm">新品</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-1 mb-2" aria-label="評分 4.7 顆星">
+                <span class="text-gold text-sm" aria-hidden="true">★★★★☆</span>
+                <span class="text-wood-light/60 text-xs ml-1">(54)</span>
+              </div>
+              <h3 class="font-medium text-wood mb-2">都市後背包</h3>
+              <div class="flex items-center gap-2 mb-4">
+                <span class="text-wood font-semibold">NT$ 5,980</span>
+                <span class="text-wood-light/50 text-sm line-through">NT$ 6,800</span>
+              </div>
+              <button type="button" class="add-to-cart w-full py-2.5 border border-wood/20 text-wood text-sm font-medium rounded-sm hover:bg-wood hover:text-cream hover:border-wood transition-all duration-300">
+                加入購物車
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card bg-cream rounded-sm overflow-hidden shadow-card" data-product="手工皮帶">
+            <div class="relative aspect-square overflow-hidden bg-cream-dark">
+              <img src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=600&q=80" alt="手工皮帶" class="product-img-primary absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1624222247344-550fb60503fd?auto=format&fit=crop&w=600&q=80" alt="手工皮帶細節" class="product-img-secondary absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-1 mb-2" aria-label="評分 4.6 顆星">
+                <span class="text-gold text-sm" aria-hidden="true">★★★★☆</span>
+                <span class="text-wood-light/60 text-xs ml-1">(72)</span>
+              </div>
+              <h3 class="font-medium text-wood mb-2">手工皮帶</h3>
+              <div class="flex items-center gap-2 mb-4">
+                <span class="text-wood font-semibold">NT$ 980</span>
+              </div>
+              <button type="button" class="add-to-cart w-full py-2.5 border border-wood/20 text-wood text-sm font-medium rounded-sm hover:bg-wood hover:text-cream hover:border-wood transition-all duration-300">
+                加入購物車
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE PROPOSITIONS -->
+    <section id="about" class="py-16 lg:py-20 border-y border-wood/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+          <div class="value-item flex flex-col items-center text-center gap-4">
+            <div class="value-icon w-14 h-14 rounded-full bg-cream-dark flex items-center justify-center text-wood">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+              </svg>
+            </div>
+            <h3 class="font-medium text-wood">全球免運</h3>
+            <p class="text-wood-light/70 text-sm leading-relaxed">全台訂單滿 NT$ 2,000 即享免運配送</p>
+          </div>
+
+          <div class="value-item flex flex-col items-center text-center gap-4">
+            <div class="value-icon w-14 h-14 rounded-full bg-cream-dark flex items-center justify-center text-wood">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/>
+              </svg>
+            </div>
+            <h3 class="font-medium text-wood">24/7 客服支援</h3>
+            <p class="text-wood-light/70 text-sm leading-relaxed">專業顧問隨時在線，解答您的每一個疑問</p>
+          </div>
+
+          <div class="value-item flex flex-col items-center text-center gap-4">
+            <div class="value-icon w-14 h-14 rounded-full bg-cream-dark flex items-center justify-center text-wood">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-medium text-wood">14 天無條件退換</h3>
+            <p class="text-wood-light/70 text-sm leading-relaxed">不滿意全額退款，讓您安心選購</p>
+          </div>
+
+          <div class="value-item flex flex-col items-center text-center gap-4">
+            <div class="value-icon w-14 h-14 rounded-full bg-cream-dark flex items-center justify-center text-wood">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h8.25a1.5 1.5 0 001.5-1.5v-4.5a1.5 1.5 0 00-1.5-1.5h-8.25a1.5 1.5 0 00-1.5 1.5v4.5a1.5 1.5 0 001.5 1.5z"/>
+              </svg>
+            </div>
+            <h3 class="font-medium text-wood">安全加密支付</h3>
+            <p class="text-wood-light/70 text-sm leading-relaxed">SSL 256-bit 加密，保障每一筆交易安全</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-wood text-cream pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+        <div>
+          <a href="#" class="font-serif text-2xl font-semibold text-cream">NOIR Atelier</a>
+          <p class="mt-4 text-cream/60 text-sm leading-relaxed max-w-xs">
+            以極簡美學與頂級工藝，為懂得品味的人，打造經得起時間考驗的皮革作品。
+          </p>
+          <div class="flex gap-4 mt-6">
+            <a href="#" class="w-10 h-10 rounded-full border border-cream/20 flex items-center justify-center text-cream/70 hover:text-gold hover:border-gold transition-colors" aria-label="Instagram">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full border border-cream/20 flex items-center justify-center text-cream/70 hover:text-gold hover:border-gold transition-colors" aria-label="Facebook">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full border border-cream/20 flex items-center justify-center text-cream/70 hover:text-gold hover:border-gold transition-colors" aria-label="YouTube">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-medium text-cream mb-4">網站地圖</h4>
+          <ul class="space-y-2 text-sm text-cream/60">
+            <li><a href="#products" class="hover:text-gold transition-colors">所有商品</a></li>
+            <li><a href="#bestsellers" class="hover:text-gold transition-colors">熱銷推薦</a></li>
+            <li><a href="#about" class="hover:text-gold transition-colors">關於我們</a></li>
+            <li><a href="#contact" class="hover:text-gold transition-colors">聯絡我們</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">隱私權政策</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-medium text-cream mb-4">客戶服務</h4>
+          <ul class="space-y-2 text-sm text-cream/60">
+            <li><a href="#" class="hover:text-gold transition-colors">常見問題</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">配送與退換貨</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">尺寸指南</a></li>
+            <li><a href="mailto:hello@noiratelier.com" class="hover:text-gold transition-colors">hello@noiratelier.com</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-medium text-cream mb-4">訂閱電子報</h4>
+          <p class="text-cream/60 text-sm mb-4">搶先獲得新品上市與專屬優惠資訊。</p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="您的電子郵件"
+              class="flex-1 px-4 py-2.5 bg-cream/10 border border-cream/20 rounded-sm text-cream placeholder:text-cream/40 text-sm focus:outline-none focus:border-gold transition-colors"
+            />
+            <button type="submit" class="px-5 py-2.5 bg-gold hover:bg-gold-dark text-white text-sm font-medium rounded-sm transition-colors shrink-0">
+              訂閱
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="border-t border-cream/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-cream/50">
+        <p>&copy; 2026 NOIR Atelier. All rights reserved.</p>
+        <p>高階極簡風皮件 · 台灣設計製造</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-full opacity-0 pointer-events-none transition-all duration-300 z-50 bg-wood text-cream px-5 py-3 rounded-sm shadow-lg text-sm font-medium" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

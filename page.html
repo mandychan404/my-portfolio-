@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chan-Cho Man</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Chan-Cho Man</h1>
+      <script src="script.js"></script>
+  </body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Namecard</title>
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0f1b33;
+      --card:#0f1a2e;
+      --stroke: rgba(255,255,255,.12);
+      --text:#eaf0ff;
+      --muted: rgba(234,240,255,.72);
+      --accent:#6ee7ff;
+      --accent2:#a78bfa;
+      --online:#22c55e;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:20px;
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(110,231,255,.18), transparent 60%),
+                  radial-gradient(900px 600px at 90% 30%, rgba(167,139,250,.18), transparent 55%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+    }
+
+    .namecard{
+      width:min(520px, 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      padding: 20px;
+      border: 10px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .namecard::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(500px 260px at 10% 0%, rgba(110,231,255,.22), transparent 60%),
+        radial-gradient(420px 240px at 90% 20%, rgba(167,139,250,.22), transparent 55%);
+      pointer-events:none;
+      filter: blur(0px);
+    }
+
+    .inner{
+      position:relative;
+      padding:26px 22px 20px;
+    }
+
+    .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+    }
+
+    .avatar{
+      width:56px;
+      height:56px;
+      border-radius:16px;
+      background: linear-gradient(135deg, rgba(110,231,255,.35), rgba(167,139,250,.35));
+      border: 1px solid rgba(255,255,255,.18);
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .avatar span{
+      font-weight:800;
+      letter-spacing:.5px;
+      font-size:14px;
+      color:#f3f7ff;
+    }
+
+    .name{
+      flex:1 1 auto;
+      min-width:0;
+    }
+
+    .name h1{
+      margin:0;
+      font-size:28px;
+      line-height:1.12;
+      letter-spacing:-.3px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .name .subtitle{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.15);
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background: var(--online);
+      box-shadow: 0 0 0 3px rgba(34,197,94,.18);
+    }
+
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:16px;
+      background: rgba(0,0,0,.14);
+    }
+
+    .label{
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:120px;
+    }
+
+    .icon{
+      width:26px;
+      height:26px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    .value{
+      font-size:15px;
+      font-weight:650;
+      letter-spacing:.2px;
+      text-align:right;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    .footer{
+      margin-top:16px;
+      padding-top:14px;
+      border-top:1px solid rgba(255,255,255,.12);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.12);
+    }
+
+    .badge .pulse{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--online);
+      box-shadow: 0 0 0 0 rgba(34,197,94,.35);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse{
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,.35); }
+      70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+
+    .btn-green{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 18px;
+      border:none;
+      border-radius:999px;
+      background: var(--online);
+      color:#052e16;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 4px 14px rgba(34,197,94,.35);
+      transition: filter .15s ease, transform .15s ease;
+    }
+    .btn-green:hover{
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-green:active{
+      transform: translateY(0);
+    }
+
+    @media (max-width: 420px){
+      .inner{ padding:22px 16px 16px; }
+      .name h1{ font-size:24px; }
+      .label{ min-width: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="namecard" role="group">
+    <div class="inner">
+      <div class="top">
+        <div class="avatar" aria-hidden="true">
+          <span>CCM</span>
+        </div>
+
+        <div class="name">
+          <h1>Chan-Cho Man</h1>
+          <div class="subtitle">
+            <span class="chip">
+              <span class="dot" aria-hidden="true"></span>
+              Activity status: <strong style="color:var(--text);">Online</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="row">
+          <div class="label">
+            <span class="icon" aria-hidden="true">📞</span>
+            Telephone no
+          </div>
+          <div class="value">63428447</div>
+        </div>
+      </div>
+      <div class="footer">
+        <button type="button" class="btn-green">Contact</button>
+      </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
